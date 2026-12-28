@@ -1,0 +1,14 @@
+/ {
+	zephyr,user {
+		zumbador-gpios = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+		pulsador-gpios = <&gpio0 16 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+	};
+};
+
+/* I2C0 ya usa GP4 (SDA) y GP5 (SCL) por defecto */
+&i2c0 {
+	lis3dh: lis3dh@18 {
+		compatible = "st,lis3dh", "st,lis2dh";
+		reg = <0x18>;
+	};
+};
